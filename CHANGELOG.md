@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [2.3.0] - 2026-12-09
 
 ### Added
 - `agentsGuideMarkdown(options?)`: the standard `AGENTS.md` that MDZip apps add to a new archive,
