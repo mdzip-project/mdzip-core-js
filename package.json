@@ -21,10 +21,10 @@
     "AGENTS.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && npm run build:browser",
+    "build": "node scripts/gen-agents-guide.mjs && tsc -p tsconfig.json && npm run build:browser",
     "build:browser": "esbuild src/index.ts --bundle --outfile=dist/mdzip-core.iife.min.js --format=iife --global-name=MdzipCore --platform=browser --minify",
     "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('dist',{recursive:true,force:true}))\"",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "node scripts/gen-agents-guide.mjs --check && tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test tests/*.test.mjs"
   },
   "keywords": [
