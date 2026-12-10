@@ -111,6 +111,32 @@ and `%`.
 for example `index.md uses image "images/photo.png", which is not in the
 archive.`, so check its warnings after building.
 
+### Add the AGENTS.md guide
+
+`agentsGuideMarkdown()` returns the standard `AGENTS.md` that MDZip apps put in
+a new archive. It tells AI agents without native MDZip support to use an MDZip
+MCP server, and to read the archive in memory rather than extracting it. Nothing
+in the archive depends on it.
+
+```ts
+import { AGENTS_GUIDE_PATH, agentsGuideMarkdown } from '@mdzip/core-js';
+
+files.push({
+	path: AGENTS_GUIDE_PATH, // 'AGENTS.md'
+	text: agentsGuideMarkdown({
+		addedBy: 'My Editor added this file when this archive was created', // optional
+		mcpSetupHint: 'In My Editor, choose Settings > AI to set up the MDZip MCP server.', // optional
+	}),
+});
+```
+
+`addedBy` starts the guide's note for humans, which goes on ", so AI tools
+without native `.mdz` support can read and edit it safely". Without it, the note
+says "An MDZip app or tool added this file". `mcpSetupHint` is added where the
+guide tells an agent what to do when no MDZip MCP server is available. The text
+lives in `templates/agents-guide.md`; `AGENTS_GUIDE_UPDATED` is the date it last
+changed.
+
 ## Errors
 
 Errors are `MdzError`s (a subclass of `Error`) with the spec's error code in

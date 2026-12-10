@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- `agentsGuideMarkdown(options?)`: the standard `AGENTS.md` that MDZip apps add to a new archive,
+  telling AI agents without native MDZip support how to read and edit it safely. `addedBy` names the
+  app in the guide's note for humans, and `mcpSetupHint` adds the app's own MCP server setup steps.
+  Also `AGENTS_GUIDE_PATH` (`'AGENTS.md'`) and `AGENTS_GUIDE_UPDATED`. The text comes from the
+  MDZip VS Code extension's guide; the VS Code-specific parts became the two options, and it names
+  `mdz_edit_text` among the write tools. MDZip Studio, the VS Code extension and the MCP server
+  can use this instead of keeping their own copies.
+
 ## [2.2.1] - 2026-11-02
 
 ### Fixed
